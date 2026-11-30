@@ -1,14 +1,26 @@
 (() => {
-  const christmasStartsAt = Date.UTC(2026, 10, 16, 15); // 2026-11-17 00:00 KST
-  const christmasEndsAt = Date.UTC(2026, 11, 26, 15); // 2026-12-27 00:00 KST
-  // Matches SeasonalCostume in the app: 2027-01-01 to 2027-02-10 00:00 KST (exclusive).
-  const seolbimStartsAt = Date.UTC(2026, 11, 31, 15);
-  const seolbimEndsAt = Date.UTC(2027, 1, 9, 15);
+  // Season windows match SeasonalCostume in the app and the home costume calendar (KST, end exclusive).
+  const christmasStartsAt = Date.UTC(2026, 9, 31, 15); // 2026-11-01 00:00 KST
+  const christmasEndsAt = Date.UTC(2026, 11, 25, 15); // 2026-12-26 00:00 KST
+  const seolbimStartsAt = Date.UTC(2026, 11, 31, 15); // 2027-01-01 00:00 KST
+  const seolbimEndsAt = Date.UTC(2027, 1, 28, 15); // 2027-03-01 00:00 KST
   const now = Date.now();
   const previewSeason = new URLSearchParams(location.search).get("season");
   // Seolbim stays secret until launch: its ?season preview only works on a local server.
-  const canPreviewSeolbim = now >= seolbimStartsAt || ["localhost", "127.0.0.1"].includes(location.hostname);
+  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const canPreviewSeolbim = now >= seolbimStartsAt || isLocal;
   if ((previewSeason === "seolbim" && canPreviewSeolbim) || (!previewSeason && now >= seolbimStartsAt && now < seolbimEndsAt)) return applySeolbim();
+  // Matches SeasonalCostume in the app: 2027-03-01 to 2027-05-01 00:00 KST (exclusive). ?season=spring previews it anywhere.
+  const springStartsAt = Date.UTC(2027, 1, 28, 15);
+  const springEndsAt = Date.UTC(2027, 3, 30, 15);
+  if (previewSeason === "spring" || (!previewSeason && now >= springStartsAt && now < springEndsAt)) return applySpring();
+  // Matches SeasonalCostume.summerRange in the app: every Jul 1 to Aug 31 00:00 KST (exclusive). ?season=summer previews it anywhere.
+  const kstYear = new Date(now + 9 * 3600e3).getUTCFullYear();
+  const inSummer = now >= Date.UTC(kstYear, 5, 30, 15) && now < Date.UTC(kstYear, 7, 30, 15);
+  if (previewSeason === "summer" || (!previewSeason && inSummer)) return applySummer();
+  // Matches SeasonalCostume.halloweenRange in the app: every Oct 1 to Oct 31 00:00 KST (exclusive). ?season=halloween previews it anywhere.
+  const inHalloween = now >= Date.UTC(kstYear, 8, 30, 15) && now < Date.UTC(kstYear, 9, 30, 15);
+  if (previewSeason === "halloween" || (!previewSeason && inHalloween)) return applyHalloween();
   const preview = previewSeason === "christmas";
   if (!preview && (now < christmasStartsAt || now >= christmasEndsAt)) return;
 
@@ -157,14 +169,7 @@
     const apply = () => {
       document.querySelectorAll("[data-seolbim-text]").forEach((element) => { element.textContent = element.dataset.seolbimText; });
       document.querySelectorAll("[data-seolbim-html]").forEach((element) => { element.innerHTML = element.dataset.seolbimHtml; });
-      document.querySelectorAll("img[src]").forEach((image) => {
-        const src = image.getAttribute("src");
-        const dressed = src
-          .replace(/\.\/character-assets\/capybara-walk\.png$/, "./website-assets/seolbim/capybara-walk-1.png")
-          .replace(/\.\/character-assets\/([a-z-]+)\.png$/, (match, slug) => (/-(walk|jump)$/.test(slug) ? match : `./website-assets/seolbim/${slug}.png`))
-          .replace(/\.\/website-assets\/walk\/([a-z-]+)-walk-(\d)\.png$/, (match, slug, frame) => `./website-assets/seolbim/${slug}-walk-${(Number(frame) % 2) + 1}.png`);
-        if (dressed !== src) image.setAttribute("src", dressed);
-      });
+      dressImages("seolbim");
       const hero = document.querySelector(".home-hero");
       if (!hero) return;
       const scene = document.createElement("div");
@@ -175,6 +180,61 @@
       hero.append(scene);
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const frames = scene.querySelectorAll(".seolbim-parade img");
+      let frame = 1;
+      setInterval(() => {
+        frame = frame === 1 ? 2 : 1;
+        frames.forEach((image) => { image.src = image.src.replace(/-walk-\d\.png$/, `-walk-${frame}.png`); });
+      }, 220);
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply, { once: true });
+    else apply();
+  }
+
+  // Swap character sprites for website-assets/<dir>/ costume versions (scripts/make_christmas_web_assets.py).
+  function dressImages(dir) {
+    document.querySelectorAll("img[src]").forEach((image) => {
+      const src = image.getAttribute("src");
+      const dressed = src
+        .replace(/\.\/character-assets\/capybara-walk\.png$/, `./website-assets/${dir}/capybara-walk-1.png`)
+        .replace(/\.\/character-assets\/([a-z-]+)\.png$/, (match, slug) => (/-(walk|jump)$/.test(slug) ? match : `./website-assets/${dir}/${slug}.png`))
+        .replace(/\.\/website-assets\/walk\/([a-z-]+)-walk-(\d)\.png$/, (match, slug, frame) => `./website-assets/${dir}/${slug}-walk-${(Number(frame) % 2) + 1}.png`);
+      if (dressed === src) return;
+      image.addEventListener("error", () => image.setAttribute("src", src), { once: true }); // costume not drawn yet
+      image.setAttribute("src", dressed);
+    });
+  }
+
+  function applySpring() {
+    const petals = Array.from({ length: 16 }, (_, i) => `<span class="spring-petal" style="--x:${(i * 6.3 + 3) % 100}%;--d:${7 + (i % 5) * 1.6}s;--delay:-${(i * 1.3) % 9}s;--s:${.7 + (i % 3) * .25}"></span>`).join("");
+    applyTheme("spring", `${petals}<span class="spring-meadow"></span>`);
+  }
+
+  function applySummer() {
+    const bubbles = Array.from({ length: 10 }, (_, i) => `<span class="summer-bubble" style="--x:${(i * 9.7 + 4) % 100}%;--d:${6 + (i % 4) * 1.5}s;--delay:-${(i * 1.7) % 8}s;--s:${.6 + (i % 3) * .3}"></span>`).join("");
+    applyTheme("summer", `<span class="summer-sun"></span><span class="summer-cloud"></span><span class="summer-cloud is-small"></span>${bubbles}<span class="summer-sea"></span><span class="summer-sand"></span><span class="summer-ball"></span>`);
+  }
+
+  function applyHalloween() {
+    const bats = Array.from({ length: 6 }, (_, i) => `<span class="halloween-bat" style="--y:${14 + (i * 23) % 60}%;--d:${14 + (i % 3) * 5}s;--delay:-${i * 3.1}s">🦇</span>`).join("");
+    applyTheme("halloween", `<span class="halloween-moon"></span>${bats}<span class="halloween-hill"></span>`);
+  }
+
+  // Seasonal home theme: <season>-site class, data-<season>-* copy, costume sprites, and a hero scene with a walking parade.
+  function applyTheme(season, decorations) {
+    document.documentElement.classList.add(`${season}-site`);
+    const apply = () => {
+      document.querySelectorAll(`[data-${season}-text]`).forEach((element) => { element.textContent = element.getAttribute(`data-${season}-text`); });
+      document.querySelectorAll(`[data-${season}-html]`).forEach((element) => { element.innerHTML = element.getAttribute(`data-${season}-html`); });
+      dressImages(season);
+      const hero = document.querySelector(".home-hero");
+      if (!hero) return;
+      const scene = document.createElement("div");
+      scene.className = `${season}-scene`;
+      scene.setAttribute("aria-hidden", "true");
+      scene.innerHTML = `${decorations}<span class="${season}-parade">${["cat", "capybara", "hedgehog"].map((slug) => `<img src="./website-assets/${season}/${slug}-walk-1.png" alt="">`).join("")}</span>`;
+      hero.append(scene);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const frames = scene.querySelectorAll(`.${season}-parade img`);
       let frame = 1;
       setInterval(() => {
         frame = frame === 1 ? 2 : 1;
