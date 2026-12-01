@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyPaws 1.9.2 Release Notes</title>
+  <style>.js [data-locale]{display:none}.js [data-locale].is-visible{display:block}</style>
+</head>
+<body>
+  <section data-locale="ko">
+    <h1>TinyPaws 1.9.2</h1>
+    <ul><li>고양이 권투 동작을 다듬었어요. 스페이스를 누르면 원투 펀치를 날려요.</li><li>앱 용량과 메모리 사용량을 줄여 더 가볍게 움직여요.</li></ul>
+  </section>
+  <section data-locale="en">
+    <h1>TinyPaws 1.9.2</h1>
+    <ul><li>Polished the cat's boxing moves. Press Space for a one-two punch.</li><li>Reduced app size and memory use for a lighter footprint.</li></ul>
+  </section>
+  <script>
+    document.documentElement.classList.add("js");
+    const locale = navigator.language || "en";
+    const selectedLocale = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+    document.querySelector('[data-locale="' + selectedLocale + '"]').classList.add("is-visible");
+  </script>
+</body>
+</html>
