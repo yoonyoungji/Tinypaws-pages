@@ -54,12 +54,20 @@
   const fillStocking = () => {
     const goal = document.querySelector("[data-stocking-cups]");
     if (!goal) return;
-    const cups = Number(goal.dataset.stockingCups) || 0;
-    const target = Number(goal.dataset.stockingGoal) || 100;
-    goal.querySelectorAll("[data-stocking-count]").forEach((element) => { element.textContent = cups; });
-    goal.querySelectorAll("[data-stocking-goal-label]").forEach((element) => { element.textContent = target; });
-    // Wait a frame so the fill animates in from empty.
-    requestAnimationFrame(() => goal.style.setProperty("--fill", Math.min(cups / target, 1)));
+    const render = (cups, target) => {
+      goal.querySelectorAll("[data-stocking-count]").forEach((element) => { element.textContent = cups; });
+      goal.querySelectorAll("[data-stocking-goal-label]").forEach((element) => { element.textContent = target; });
+      // Wait a frame so the fill animates in from empty.
+      requestAnimationFrame(() => goal.style.setProperty("--fill", Math.min(cups / target, 1)));
+    };
+    // HTML data attributes are the offline fallback; stocking.json is the number to edit.
+    render(Number(goal.dataset.stockingCups) || 0, Number(goal.dataset.stockingGoal) || 100);
+    fetch("./stocking.json", { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then(({ cups, goal: target }) => {
+        if (Number.isFinite(cups) && Number.isFinite(target) && target > 0) render(cups, target);
+      })
+      .catch(() => {});
   };
 
   const snowHero = () => {

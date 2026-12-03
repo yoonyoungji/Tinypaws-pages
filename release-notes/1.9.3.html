@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyPaws 1.9.3 Release Notes</title>
+  <style>.js [data-locale]{display:none}.js [data-locale].is-visible{display:block}</style>
+</head>
+<body>
+  <section data-locale="ko">
+    <h1>TinyPaws 1.9.3</h1>
+    <ul><li>휴식 알림을 추가했어요. 30분 동안 타이핑하면 친구가 잠깐 쉬자고 알려줘요. 설정에서 켜고 끌 수 있어요.</li></ul>
+  </section>
+  <section data-locale="en">
+    <h1>TinyPaws 1.9.3</h1>
+    <ul><li>Added break reminders: after 30 minutes of typing, your friend suggests a short break. Turn it on or off in Settings.</li></ul>
+  </section>
+  <script>
+    document.documentElement.classList.add("js");
+    const locale = navigator.language || "en";
+    const selectedLocale = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+    document.querySelector('[data-locale="' + selectedLocale + '"]').classList.add("is-visible");
+  </script>
+</body>
+</html>
