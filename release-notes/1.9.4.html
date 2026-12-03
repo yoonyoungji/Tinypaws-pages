@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyPaws 1.9.4 Release Notes</title>
+  <style>.js [data-locale]{display:none}.js [data-locale].is-visible{display:block}</style>
+</head>
+<body>
+  <section data-locale="ko">
+    <h1>TinyPaws 1.9.4</h1>
+    <ul><li>친구를 서로 다르게 골라 최대 5마리까지 함께 둘 수 있어요. 메뉴에서 친구를 추가하거나 바꾸고 뺄 수 있어요.</li></ul>
+  </section>
+  <section data-locale="en">
+    <h1>TinyPaws 1.9.4</h1>
+    <ul><li>Mix and match up to five different friends. Add, change, or remove friends from the menu.</li></ul>
+  </section>
+  <script>
+    document.documentElement.classList.add("js");
+    const locale = navigator.language || "en";
+    const selectedLocale = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+    document.querySelector('[data-locale="' + selectedLocale + '"]').classList.add("is-visible");
+  </script>
+</body>
+</html>

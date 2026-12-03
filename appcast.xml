@@ -9,6 +9,20 @@
     <description>TinyPaws direct distribution updates</description>
     <language>en</language>
     <item>
+      <title>Version 1.9.4</title>
+      <pubDate>Thu, 03 Dec 2026 15:09:06 +0900</pubDate>
+      <link>https://www.gettinypaws.com/</link>
+      <sparkle:version>105</sparkle:version>
+      <sparkle:shortVersionString>1.9.4</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>13.0.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://www.gettinypaws.com/release-notes/1.9.4.html</sparkle:releaseNotesLink>
+      <enclosure
+        url="https://github.com/yoonyoungji/Tinypaws-pages/releases/download/v1.9.4/TinyPaws.zip"
+        type="application/octet-stream"
+        sparkle:edSignature="UAFz/PdL0gnYJVe30P+AY+Saw+IoV+qEozqaWj3DaBxys/6FKwtq/J4prwq0u6K+ptncmdw/7TOzowvoMd0RCQ=="
+        length="82730062" />
+    </item>
+<item>
       <title>Version 1.9.3</title>
       <pubDate>Thu, 03 Dec 2026 13:31:03 +0900</pubDate>
       <link>https://www.gettinypaws.com/</link>

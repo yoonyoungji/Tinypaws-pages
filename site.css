@@ -222,6 +222,20 @@ footer { padding-top: 18px; color: var(--muted); font-size: .94rem; text-align: 
 .companion-counts button:hover { color: var(--accent-strong); transform: translateY(-1px); }
 .companion-counts button:focus-visible { outline: 3px solid rgba(191,107,70,.32); outline-offset: 2px; }
 .companion-counts button[aria-pressed="true"] { color: #fff; background: var(--accent); box-shadow: 0 6px 13px rgba(143,66,39,.18); }
+.friend-slots { max-width: 360px; margin: 4px 0 20px; padding: 13px 14px 15px; border: 1px solid rgba(143,66,39,.13); border-radius: 22px; background: rgba(255,255,255,.62); box-shadow: 0 10px 22px rgba(143,66,39,.08); }
+.friend-slots-title { display: flex; justify-content: space-between; margin: 0 2px 10px; color: #8f4227; font-size: .72rem; font-weight: 900; letter-spacing: .06em; }
+.friend-slots-title b { padding: 1px 8px; border-radius: 999px; color: #fff; background: var(--accent); }
+.friend-slots ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; }
+.friend-slots li { position: relative; min-width: 0; display: grid; place-items: center; aspect-ratio: 1; border: 1.5px solid rgba(143,66,39,.14); border-radius: 16px; background: #fff8ef; }
+.friend-slots li img { width: 82%; height: 82%; object-fit: contain; image-rendering: pixelated; animation: slot-bob 2.4s ease-in-out infinite; }
+.friend-slots li:nth-child(2) img { animation-delay: -.8s; }.friend-slots li:nth-child(3) img { animation-delay: -1.6s; }
+.friend-slots li.is-main { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(191,107,70,.14); }
+.friend-slots li small { position: absolute; bottom: -8px; padding: 0 6px; border-radius: 999px; color: #fff; background: var(--accent); font-size: .6rem; font-weight: 900; }
+.friend-slots li.is-empty { border-style: dashed; color: rgba(143,66,39,.42); background: transparent; font-size: 1.1rem; font-weight: 900; animation: slot-wait 1.8s ease-in-out infinite; }
+@keyframes slot-bob { 50% { transform: translateY(-3px); } }
+@keyframes slot-wait { 50% { border-color: rgba(191,107,70,.5); color: var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .friend-slots li img, .friend-slots li.is-empty { animation: none; } }
+.halloween-site .friend-slots { border-color: rgba(255,184,83,.2); background: rgba(255,255,255,.05); }.halloween-site .friend-slots li { border-color: rgba(255,184,83,.2); background: rgba(255,255,255,.06); }.halloween-site .friend-slots-title { color: #ffbd64; }
 .multi-companion-points { display: grid; gap: 8px; padding: 0; list-style: none; color: #6f5243; font-size: .86rem; font-weight: 750; }
 .multi-companion-points li { display: flex; gap: 8px; margin: 0; }
 .multi-companion-points li::before { color: var(--accent); content: "✦"; }
