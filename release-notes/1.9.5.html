@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyPaws 1.9.5 Release Notes</title>
+  <style>.js [data-locale]{display:none}.js [data-locale].is-visible{display:block}</style>
+</head>
+<body>
+  <section data-locale="ko">
+    <h1>TinyPaws 1.9.5</h1>
+    <ul><li>배경화면 다운로드를 추가했어요. 메뉴에서 친구별 Mac 배경화면을 저장할 수 있어요.</li><li>앱 안전성을 개선했어요.</li></ul>
+  </section>
+  <section data-locale="en">
+    <h1>TinyPaws 1.9.5</h1>
+    <ul><li>Added wallpaper downloads: save a Mac wallpaper of each friend from the menu.</li><li>Improved app safety.</li></ul>
+  </section>
+  <script>
+    document.documentElement.classList.add("js");
+    const locale = navigator.language || "en";
+    const selectedLocale = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+    document.querySelector('[data-locale="' + selectedLocale + '"]').classList.add("is-visible");
+  </script>
+</body>
+</html>
