@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyPaws 1.9.6 Release Notes</title>
+  <style>.js [data-locale]{display:none}.js [data-locale].is-visible{display:block}</style>
+</head>
+<body>
+  <section data-locale="ko">
+    <h1>TinyPaws 1.9.6</h1>
+    <ul><li>친구를 최대 10마리까지 함께 둘 수 있어요. 메뉴에서 ‘여러 친구와 함께’를 켜고 끌 수 있어요.</li><li>모든 친구가 함께 있는 배경화면을 추가하고, 기존 배경화면도 새로 다듬었어요.</li><li>키보드에서 손을 떼도 친구가 계속 달리던 문제를 고쳤어요.</li></ul>
+  </section>
+  <section data-locale="en">
+    <h1>TinyPaws 1.9.6</h1>
+    <ul><li>Keep up to ten friends together. Turn “Multiple friends” on or off from the menu.</li><li>Added an “All Together” wallpaper and refreshed the existing ones.</li><li>Fixed friends that kept running after you stopped typing.</li></ul>
+  </section>
+  <script>
+    document.documentElement.classList.add("js");
+    const locale = navigator.language || "en";
+    const selectedLocale = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+    document.querySelector('[data-locale="' + selectedLocale + '"]').classList.add("is-visible");
+  </script>
+</body>
+</html>
