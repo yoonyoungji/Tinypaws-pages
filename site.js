@@ -1,7 +1,7 @@
 const supportedLocales = ["ko", "en"];
 const copy = {
   ko: {
-    common: { home: "홈", support: "지원", privacy: "개인정보처리방침", releases: "버전 기록", download: "TinyPaws 다운로드", latest: "최신 버전 1.9.6", email: "문의 이메일", developer: "개발자: youngji Yoon", response: "답변은 보통 3영업일 안에 드립니다.", footer: "TinyPaws 공식 지원 및 개인정보처리방침", close: "닫기" },
+    common: { home: "홈", support: "지원", privacy: "개인정보처리방침", releases: "버전 기록", download: "TinyPaws 다운로드", latest: "최신 버전 1.9.7", email: "문의 이메일", developer: "개발자: youngji Yoon", response: "답변은 보통 3영업일 안에 드립니다.", footer: "TinyPaws 공식 지원 및 개인정보처리방침", close: "닫기" },
     index: {
       title: "TinyPaws — Mac 데스크톱 펫", eyebrow: "TinyPaws · macOS 데스크톱 펫", heading: "Mac 화면에서 함께 걷는 작은 친구.", lead: "TinyPaws는 화면 위를 자연스럽게 움직이며 일상에 작은 생기를 더하는 macOS 데스크톱 펫입니다. 메뉴 막대에서 캐릭터와 움직임을 내 취향대로 설정해 보세요.", downloadCta: "최신 버전 다운로드", supportCta: "도움말 보기", privacyCta: "개인정보처리방침", releasesCta: "버전 기록",
       companions: "열 명의 데스크톱 친구", companionsLead: "메뉴 막대의 여덟 개 항목에서 고양이 두 친구와 비밀스러운 두 친구를 포함한 열 명의 캐릭터를 만날 수 있어요.",
@@ -20,7 +20,7 @@ const copy = {
     }
   },
   en: {
-    common: { home: "Home", support: "Support", privacy: "Privacy Policy", releases: "Release history", download: "Download TinyPaws", latest: "Latest version 1.9.6", email: "Support email", developer: "Developer: youngji Yoon", response: "Typical response time: within 3 business days", footer: "TinyPaws official support and privacy information", close: "Close" },
+    common: { home: "Home", support: "Support", privacy: "Privacy Policy", releases: "Release history", download: "Download TinyPaws", latest: "Latest version 1.9.7", email: "Support email", developer: "Developer: youngji Yoon", response: "Typical response time: within 3 business days", footer: "TinyPaws official support and privacy information", close: "Close" },
     index: {
       title: "TinyPaws — A Mac desktop pet", eyebrow: "TinyPaws · macOS desktop pet", heading: "A tiny friend that walks alongside your Mac.", lead: "TinyPaws is a macOS desktop pet that moves naturally across your screen and brings a little life to everyday work. Make it yours from the menu bar.", downloadCta: "Download latest version", supportCta: "Get support", privacyCta: "Privacy policy", releasesCta: "Release history",
       companions: "Ten desktop companions", companionsLead: "Meet ten characters across the same eight choices shown in the menu bar, including two cats and two secret friends.",
@@ -62,7 +62,7 @@ copy.en.privacy = {
 
 const characters = [["kkeomeoksari", "Kkeomeoksari", "꺼먹살이"], ["capybara", "Capybara", "카피바라"], ["cat", "American Shorthair", "아메리칸 숏헤어"], ["russian-blue", "Russian Blue", "러시안 블루", "NEW"], ["hedgehog", "Hedgehog", "고슴도치"], ["poodle", "Poodle", "푸들"], ["hamster", "Hamster", "햄스터"], ["burger", "Burger", "버거", "SPECIAL"]];
 const releaseVersions = ["1.5.4", "1.5.3", "1.5.2", "1.5.1", "1.5.0", "1.4.9", "1.4.8", "1.4.7", "1.4.6", "1.4.5", "1.4.4", "1.4.3", "1.4.2", "1.4.1", "1.4.0", "1.3.9", "1.3.8", "1.3.7", "1.3.6", "1.3.5", "1.3.4", "1.3.3", "1.3.2", "1.3.1", "1.3.0", "1.2.9", "1.2.8", "1.2.7", "1.2.6", "1.2.5", "1.2.4", "1.2.3", "1.2.2", "1.2.1", "1.2.0", "1.1.9", "1.1.8", "1.1.7", "1.1.6", "1.1.5", "1.1.4", "1.1.3", "1.1.2", "1.1.1", "1.0.9", "1.0.8", "1.0.7", "1.0.6", "1.0.5", "1.0.4", "1.0.3", "1.0.2", "1.0.1", "1.0"];
-releaseVersions.unshift("1.9.6", "1.9.5", "1.9.4", "1.9.3", "1.9.2", "1.9.1", "1.9.0", "1.8.9", "1.8.8", "1.8.7", "1.8.6", "1.8.5", "1.8.4", "1.8.3", "1.8.2", "1.8.1", "1.8.0", "1.7.9", "1.7.8", "1.7.7", "1.7.6", "1.7.5", "1.7.4", "1.7.3", "1.7.2", "1.7.1", "1.7.0", "1.6.9", "1.6.8", "1.6.7", "1.6.6", "1.6.5", "1.6.4", "1.6.3", "1.6.2", "1.6.1", "1.6.0", "1.5.9", "1.5.8", "1.5.7", "1.5.6", "1.5.5");
+releaseVersions.unshift("1.9.7", "1.9.6", "1.9.5", "1.9.4", "1.9.3", "1.9.2", "1.9.1", "1.9.0", "1.8.9", "1.8.8", "1.8.7", "1.8.6", "1.8.5", "1.8.4", "1.8.3", "1.8.2", "1.8.1", "1.8.0", "1.7.9", "1.7.8", "1.7.7", "1.7.6", "1.7.5", "1.7.4", "1.7.3", "1.7.2", "1.7.1", "1.7.0", "1.6.9", "1.6.8", "1.6.7", "1.6.6", "1.6.5", "1.6.4", "1.6.3", "1.6.2", "1.6.1", "1.6.0", "1.5.9", "1.5.8", "1.5.7", "1.5.6", "1.5.5");
 const esc = (value) => String(value).replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
 const list = (items) => `<ul>${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
 const nav = (c) => `<nav class="nav" aria-label="Page links"><a href="./index.html">${c.home}</a><a href="https://github.com/yoonyoungji/Tinypaws-pages/releases/latest/download/TinyPaws.dmg">${c.download}</a><a href="./release-notes.html">${c.releases}</a><a href="./support.html">${c.support}</a><a href="./privacy.html">${c.privacy}</a></nav>`;
