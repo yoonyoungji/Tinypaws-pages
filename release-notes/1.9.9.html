@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TinyPaws 1.9.9 Release Notes</title>
+  <style>.js [data-locale]{display:none}.js [data-locale].is-visible{display:block}</style>
+</head>
+<body>
+  <section data-locale="ko">
+    <h1>TinyPaws 1.9.9</h1>
+    <ul><li>친구들이 서로 만나면 마주 보고 하트로 인사해요.</li><li>같은 친구끼리 만나면 폴짝 뛰어올라 넘어가기도 해요.</li></ul>
+  </section>
+  <section data-locale="en">
+    <h1>TinyPaws 1.9.9</h1>
+    <ul><li>Friends now face each other and greet with hearts when they meet.</li><li>Two of the same friend may hop right over each other.</li></ul>
+  </section>
+  <script>
+    document.documentElement.classList.add("js");
+    const locale = navigator.language || "en";
+    const selectedLocale = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+    document.querySelector('[data-locale="' + selectedLocale + '"]').classList.add("is-visible");
+  </script>
+</body>
+</html>
